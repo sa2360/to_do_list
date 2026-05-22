@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoList</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-label="任务概览">
+        <div>
+          <p class="eyebrow">Today Board</p>
+          <h1>TodoList</h1>
+          <p class="subtitle">把任务、优先级、截止日期和进度放在一个安静清晰的工作台里。</p>
+        </div>
+        <div class="clock-card">
+          <span id="currentDate">--</span>
+          <strong id="todayCount">0</strong>
+          <small>今日待办</small>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="统计">
+        <article class="stat">
+          <span>全部</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="stat">
+          <span>进行中</span>
+          <strong id="activeCount">0</strong>
+        </article>
+        <article class="stat">
+          <span>已完成</span>
+          <strong id="doneCount">0</strong>
+        </article>
+        <article class="stat">
+          <span>逾期</span>
+          <strong id="overdueCount">0</strong>
+        </article>
+      </section>
+
+      <section class="composer" aria-label="新增任务">
+        <form id="taskForm" autocomplete="off">
+          <label class="field title-field">
+            <span>任务</span>
+            <input id="taskTitle" type="text" maxlength="80" placeholder="例如：整理项目计划" required />
+          </label>
+          <label class="field">
+            <span>分类</span>
+            <input id="taskCategory" type="text" maxlength="24" placeholder="工作 / 生活" />
+          </label>
+          <label class="field">
+            <span>截止</span>
+            <input id="taskDue" type="date" />
+          </label>
+          <label class="field">
+            <span>优先级</span>
+            <select id="taskPriority">
+              <option value="normal">普通</option>
+              <option value="high">重要</option>
+              <option value="low">低优先</option>
+            </select>
+          </label>
+          <button class="primary-btn" type="submit">添加</button>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="筛选和搜索">
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索任务或分类" />
+        </div>
+        <div class="filters" role="tablist" aria-label="任务状态筛选">
+          <button class="filter active" type="button" data-filter="all">全部</button>
+          <button class="filter" type="button" data-filter="active">进行中</button>
+          <button class="filter" type="button" data-filter="done">已完成</button>
+          <button class="filter" type="button" data-filter="today">今日</button>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="task-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Tasks</p>
+              <h2>任务列表</h2>
+            </div>
+            <button id="clearDone" class="ghost-btn" type="button">清除已完成</button>
+          </div>
+          <ul id="taskList" class="task-list" aria-live="polite"></ul>
+          <div id="emptyState" class="empty-state" hidden>
+            <strong>暂时没有任务</strong>
+            <span>添加一个任务，或者换个筛选条件看看。</span>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="效率面板">
+          <div class="progress-card">
+            <div class="progress-ring" id="progressRing">
+              <span id="progressText">0%</span>
+            </div>
+            <div>
+              <h2>完成进度</h2>
+              <p id="progressCaption">从一个小任务开始。</p>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <button id="addSample" type="button">添加示例</button>
+            <button id="sortByDue" type="button">按截止排序</button>
+            <button id="exportTasks" type="button">导出 JSON</button>
+          </div>
+          <label class="notes">
+            <span>今日备注</span>
+            <textarea id="dailyNote" rows="6" placeholder="记录今天的重点、阻塞或想法。"></textarea>
+          </label>
+        </aside>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-item">
+        <button class="check-btn" type="button" aria-label="切换完成状态"></button>
+        <div class="task-main">
+          <input class="task-title-edit" maxlength="80" />
+          <div class="task-meta"></div>
+        </div>
+        <span class="priority-pill"></span>
+        <button class="delete-btn" type="button" aria-label="删除任务">×</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
